@@ -408,9 +408,12 @@ export default function CultureFitApp() {
 
   useEffect(() => {
     if (stage === 'test' && sessionId && Object.keys(answers).length > 0) {
+      try {
+        localStorage.setItem(`culture_fit_draft_${sessionId}`, JSON.stringify(answers));
+      } catch {}
       const t = setTimeout(() => {
         saveDraft(answers, focusOutCount);
-      }, 2000);
+      }, 15000);
       return () => clearTimeout(t);
     }
   }, [answers, focusOutCount, stage, sessionId, saveDraft]);

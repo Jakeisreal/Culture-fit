@@ -95,7 +95,7 @@ export default async function handler(req, res) {
         endAt &&
         Number.isFinite(startedAt) &&
         startedAt <= endAt.getTime() &&
-        Date.now() <= endAt.getTime() + timeLimitSeconds
+        Date.now() <= endAt.getTime() + (timeLimitSeconds * 1000)
       );
       if (!withinCompletionGrace) {
         return res.status(403).json({ success: false, message: timeWindow.message });
